@@ -39,8 +39,8 @@ describe("Unit Tests:", function () {
 
     beforeEach(function () {
         module("myFirebaseApp")
-        inject(function ($scope, $controller, $firebaseObject) {
-            scope = $scope;
+        inject(function ($rootScope, $controller, $firebaseObject) {
+            scope = $rootScope.$new();
 
             $controller("FirebaseController", {
                 $scope: scope,
@@ -99,8 +99,8 @@ describe("Unit Tests:", function (){
 
     beforeEach(function () {
         module("myFirebaseApp")
-        inject(function ($scope, $controller, $firebaseObject) {
-            scope = $scope;
+        inject(function ($rootScope, $controller, $firebaseObject) {
+            scope = $rootScope.$new();
 
             $controller("FirebaseController", {
                 $scope: scope,
@@ -153,8 +153,8 @@ describe("Unit Tests:", function () {
 
     beforeEach(function () {
         module("myFirebaseApp")
-        inject(function ($scope, $controller, $firebaseArray) {
-            scope = $scope;
+        inject(function ($rootScope, $controller, $firebaseArray) {
+            scope = $rootScope.$new();
 
             $controller("FirebaseController", {
                 $scope: scope,
@@ -214,8 +214,8 @@ describe("Unit Tests:", function () {
 
     beforeEach(function () {
         module("myFirebaseApp")
-        inject(function ($scope, $controller, $firebaseArray) {
-            scope = $scope;
+        inject(function ($rootScope, $controller, $firebaseArray) {
+            scope = $rootScope.$new();
 
             $controller("FirebaseController", {
                 $scope: scope,
