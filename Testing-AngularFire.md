@@ -147,39 +147,38 @@ This is how to test the controller above.
 
 ``` js
 describe("Unit Tests:", function () {
-    window.MockFirebase.override();
+  window.MockFirebase.override();
 
-    var firebaseRef, scope;
+  var firebaseRef, scope;
 
-    beforeEach(function () {
-        module("myFirebaseApp")
-        inject(function ($rootScope, $controller, $firebaseArray) {
-            scope = $rootScope.$new();
+  beforeEach(function () {
+    module("myFirebaseApp")
+    inject(function ($rootScope, $controller, $firebaseArray) {
+      scope = $rootScope.$new();
 
-            $controller("FirebaseController", {
-                $scope: scope,
-                $firebaseArray: $firebaseArray
-            });
+      $controller("FirebaseController", {
+        $scope: scope,
+        $firebaseArray: $firebaseArray
+      });
 
-            firebaseRef = new Firebase("https://myurl.firebaseio.com/somechild");
-        });
-
-        it("should read data from firebase", function () {
-            //save some data that our controller will read
-            var student = {
-                "name":"John Doe",
-                "studentNO":"P15/8293/2015"
-            };
-
-            firebaseRef.push(student);
-            firebase.flush();
-            scope.$digest();
-
-            expect(scope.obj).toBe(student);
-
-        });
-
+      firebaseRef = new Firebase("https://myurl.firebaseio.com/somechild");
     });
+  });
+  
+  it("should read data from firebase", function () {
+    //save some data that our controller will read
+    var student = {
+      "name":"John Doe",
+      "studentNO":"P15/8293/2015"
+    };
+
+    firebaseRef.push(student);
+    firebase.flush();
+    scope.$digest();
+
+    expect(scope.obj).toBe(student);
+  });
+  
 });
 
 ```
