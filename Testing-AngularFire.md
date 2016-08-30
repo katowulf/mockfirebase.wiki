@@ -49,20 +49,20 @@ describe("Unit Tests:", function () {
 
             firebaseRef = new Firebase("https://myurl.firebaseio.com/somechild");
         });
+    });
 
-        it("should read data from firebase", function () {
-            //save some data that our controller will read
-            var student = {
-                "name":"John Doe",
-                "studentNO":"P15/8293/2015"
-            };
+    it("should read data from firebase", function () {
+        //save some data that our controller will read
+        var student = {
+            "name":"John Doe",
+            "studentNO":"P15/8293/2015"
+        };
 
-            firebaseRef.set(student);
-            firebase.flush();
-            scope.$digest();
+        firebaseRef.set(student);
+        firebase.flush();
+        scope.$digest();
 
-            expect(scope.obj).toBe(student);
-        });
+        expect(scope.obj).toBe(student);
     });
 });
 
@@ -109,21 +109,20 @@ describe("Unit Tests:", function (){
 
             firebaseRef = new Firebase("https://myurl.firebaseio.com/somechild");
         });
+    });
 
-        it("should save data to firebase", function () {
+    it("should save data to firebase", function () {
+        var response;
 
-            var response;
-
-            firebaseRef.on("value", function (data) {
-                response = data.val();
-            });
-
-            firebaseRef.flush();
-            scope.$digest();
-
-            var keys = Object.keys(response);
-            expect(keys.length).toEqual(1);
+        firebaseRef.on("value", function (data) {
+            response = data.val();
         });
+
+        firebaseRef.flush();
+        scope.$digest();
+
+        var keys = Object.keys(response);
+        expect(keys.length).toEqual(1);
     });
 });
 
@@ -178,7 +177,6 @@ describe("Unit Tests:", function () {
 
     expect(scope.obj).toBe(student);
   });
-  
 });
 
 ```
@@ -199,7 +197,6 @@ angular.module("myFirebaseApp", ["firebase"])
     var ref = new Firebase("https://myurl.firebaseio.com/somechild");
     var obj = $firebaseArray(ref);
     obj.$add(student);
-
 });
 ```
 
@@ -223,22 +220,20 @@ describe("Unit Tests:", function () {
 
             firebaseRef = new Firebase("https://myurl.firebaseio.com/somechild");
         });
+    });
 
-        it("should save data to firebase", function () {
-            var response;
+    it("should save data to firebase", function () {
+        var response;
 
-            firebaseRef.on("value", function (data) {
-                response = data.val();
-            });
-
-            firebaseRef.flush();
-            scope.$digest();
-
-            var keys = Object.keys(response);
-            expect(keys.length).toEqual(1);
-
+        firebaseRef.on("value", function (data) {
+            response = data.val();
         });
 
+        firebaseRef.flush();
+        scope.$digest();
+
+        var keys = Object.keys(response);
+        expect(keys.length).toEqual(1);
     });
 });
 
